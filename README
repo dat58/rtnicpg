@@ -4,6 +4,10 @@
 	  If you use the embedded system, you maybe have to build "pgdrv.ko" first
 	for the target platform. Please reference the Step 2 of Method 2. And the
 	steps may be different.
+	
+	Make symbolic links compatible with your architecture.
+	Example with archtecture x86_64:
+	# ln -s rtnicpg-x86_64 rtnicpg
 
 Method 1:
 	Step 1: Run the script file to load the necessary elements.
@@ -14,9 +18,12 @@ Method 1:
 
 	Step 3: Choose the cmd to pg.
 	Example: Read the EEPROM for the first NIC card.
-	# ./rtnicpg /r /eeprom /# 1
+	# ./rtnicpg /r /efuse /# 1
+	
+	Step 4: To change mac address
+	# ./rtnicpg /efuse /nodeid D85ED3<XX><YY><ZZ> /# 1
 
-	Step 4: Unload the elements of pgtool.
+	Step 5: Unload the elements of pgtool.
 	# rmmod pgdrv
 
 
